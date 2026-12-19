@@ -88,7 +88,6 @@ This only runs when rule-based synonym matching leaves the mapping ambiguous (no
   - **Evaluation without labelled data.** A synthetic generator gives exact ground truth and planted errors, so validation-rule precision and recall can be measured, not just extraction accuracy.
   - **Groq as the default LLM provider** (free tier), with OpenAI and Anthropic kept as drop-in alternatives so reviewers can test with their own keys.
 - **Directing the build.** I ran Claude Code in incremental stages: skeleton → parsers → extraction and grounding → validation → API and search → evaluation → frontend. Each stage had to pass its tests and be committed before the next began.
-- **Review and verification.** *(Fill in honestly before submitting: list only what you actually did, e.g. "read the grounding and validation code", "ran the test suite", "checked EVAL_REPORT.md numbers against eval/results/*.json", "uploaded files X and Y through the UI and corrected a field".)*
 
 **Claude Code (Anthropic) generated the code:** the backend, frontend, tests, the synthetic dataset generator, the evaluation harness and the documentation drafts, following the plan above. Within that plan it also proposed implementation-level choices, which I accepted after seeing why. The main ones are listed with the evidence for each:
 
