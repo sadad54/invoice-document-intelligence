@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Env and secrets
+.env
+.env.*
+!.env.example
+# Local data
+backend/data/
+data/
+eval/data/
+*.log
+# Node
+node_modules/
+.next/
+frontend/test-results/
+frontend/playwright-report/
