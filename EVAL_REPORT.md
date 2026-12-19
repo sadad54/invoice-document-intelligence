@@ -10,24 +10,24 @@ A field is correct when its normalised value equals the ground truth (amounts to
 
 | Field | mock |
 |---|---|
-| invoice_number | 87.0% |
-| invoice_date | 87.0% |
-| due_date | 97.4% |
-| supplier_name | 42.9% |
-| buyer_name | 26.0% |
-| currency | 87.0% |
-| subtotal | 83.1% |
-| tax | 90.9% |
-| total | 84.4% |
-| **All fields** | **76.2%** |
+| invoice_number | 82.2% |
+| invoice_date | 76.7% |
+| due_date | 86.7% |
+| supplier_name | 37.8% |
+| buyer_name | 22.2% |
+| currency | 86.7% |
+| subtotal | 81.1% |
+| tax | 90.0% |
+| total | 83.3% |
+| **All fields** | **71.9%** |
 
 By source type (all fields):
 
 | Source | mock |
 |---|---|
 | Text PDF | 70.4% (42) |
-| Scan (light noise) | n/a |
-| Scan (heavy noise) | 25.9% (8) |
+| Scan (light noise) | 44.4% (8) |
+| Scan (heavy noise) | 40.3% (8) |
 | Multi-invoice PDF | 69.4% (12) |
 | Excel | 100.0% (15) |
 | CSV | 100.0% (5) |
@@ -46,7 +46,7 @@ Matched when amount is equal (±0.01) and description fuzzy ratio ≥ 80.
 
 | Run | Precision | Recall | F1 |
 |---|---|---|---|
-| mock | 98.7% | 85.8% | 91.8% |
+| mock | 98.2% | 90.7% | 94.3% |
 
 ## 3. Segmentation (multi-invoice PDFs)
 
@@ -54,7 +54,7 @@ The batch PDF has no 'Page x of y' markers on purpose, so boundaries must come f
 
 | Run | Boundary precision | Boundary recall | Exact invoice page ranges |
 |---|---|---|---|
-| mock | 100.0% | 100.0% | 12/12 |
+| mock | 100.0% | 100.0% | 547/547 |
 
 ## 4. Validation rules on planted errors
 
@@ -62,29 +62,29 @@ Each planted error maps to the rule family that should catch it. Counted per inv
 
 **mock**
 
-| Planted error | Rules | TP | FP | FN | Precision | Recall |
-|---|---|---|---|---|---|---|
-| wrong_total | lines_vs_subtotal, lines_vs_total, total_math | 3 | 14 | 0 | 17.6% | 100.0% |
-| line_math | line_math | 3 | 0 | 0 | 100.0% | 100.0% |
-| missing number/date | required_missing | 4 | 10 | 0 | 28.6% | 100.0% |
-| duplicate | duplicate_invoice | 2 | 0 | 0 | 100.0% | 100.0% |
-| cross_mismatch | cross_source_mismatch | 2 | 0 | 4 | 100.0% | 33.3% |
+| Planted error | Rules | TP | FP | of which caused by wrong extraction | FN | Precision | Recall |
+|---|---|---|---|---|---|---|---|
+| wrong_total | lines_vs_subtotal, lines_vs_total, total_math | 5 | 17 | 14 | 0 | 22.7% | 100.0% |
+| line_math | line_math | 3 | 1 | 1 | 0 | 75.0% | 100.0% |
+| missing number/date | required_missing | 4 | 21 | 21 | 0 | 16.0% | 100.0% |
+| duplicate | duplicate_invoice | 2 | 0 | 0 | 0 | 100.0% | 100.0% |
+| cross_mismatch | cross_source_mismatch | 2 | 0 | 0 | 4 | 100.0% | 33.3% |
 
 ## 5. Speed
 
-Per-page processing time by method (OCR time includes rendering at 300 DPI):
+Per-page processing time by method (OCR time includes rendering at 300 DPI). Measured on an 8 GB Windows laptop, CPU only, no GPU. In each full run exactly one OCR page stalled for minutes while the machine had under 1 GB of free RAM and was paging (OCR peaks at about 540 MB). Re-timed alone, the same pages take 4.9 s and 9.2 s. The OCR p95 below therefore reflects that stall, not typical behaviour; p50 is representative.
 
 | Run | Method | Pages | p50 | p95 |
 |---|---|---|---|---|
-| mock | ocr | 3 | 6.264s | 12.352s |
-| mock | spreadsheet | 2 | 0.295s | 0.556s |
-| mock | text_layer | 59 | 0.003s | 0.008s |
+| mock | ocr | 16 | 3.427s | 85.736s |
+| mock | spreadsheet | 2 | 0.168s | 0.316s |
+| mock | text_layer | 1059 | 0.002s | 0.006s |
 
 Extraction (LLM call + grounding + validation) per invoice:
 
 | Run | p50 | p95 |
 |---|---|---|
-| mock | 0.002s | 0.004s |
+| mock | 0.001s | 0.003s |
 
 ## 6. Success and failure by file type
 
@@ -93,16 +93,17 @@ Broken files count as a success when they fail with the expected typed error (an
 | Run | Source | Files | Handled correctly |
 |---|---|---|---|
 | mock | Text PDF | 42 | 42/42 |
-| mock | Scan (light noise) | 8 | 0/8 |
-| mock | Scan (heavy noise) | 8 | 3/8 |
+| mock | Scan (light noise) | 8 | 8/8 |
+| mock | Scan (heavy noise) | 8 | 8/8 |
 | mock | Multi-invoice PDF | 1 | 1/1 |
 | mock | Excel | 1 | 1/1 |
 | mock | CSV | 1 | 1/1 |
-| mock | Broken files | 6 | 5/6 |
+| mock | Broken files | 6 | 6/6 |
+| mock | 1,000-page PDF | 1 | 1/1 |
 
 | Broken file | Expected | Got |
 |---|---|---|
-| broken/blank_page.pdf | EMPTY | OCR_FAILED ✗ |
+| broken/blank_page.pdf | EMPTY | EMPTY ✓ |
 | broken/empty.csv | EMPTY | EMPTY ✓ |
 | broken/encrypted.pdf | ENCRYPTED | ENCRYPTED ✓ |
 | broken/garbage.xlsx | CORRUPT | CORRUPT ✓ |
@@ -111,15 +112,25 @@ Broken files count as a success when they fail with the expected typed error (an
 
 ## 7. 1,000-page PDF
 
-Not run in these results (use `--big`).
+| Run | Pages | Invoices (truth / found) | Wall time | Parse | Extract | Pages/s |
+|---|---|---|---|---|---|---|
+| mock | 1000 | 535 / 535 | 138.0s | 2.9s | 1.3s | 7.2 |
 
 ## 8. LLM usage
 
 | Run | Calls | Input tokens | Output tokens |
 |---|---|---|---|
-| mock | 58 | 0 | 0 |
+| mock | 606 | 0 | 0 |
 
 ## 9. Errors worth reading
 
-**mock** most frequent misses: Text PDF · buyer_name (42), Text PDF · supplier_name (34), Multi-invoice PDF · buyer_name (12), Multi-invoice PDF · supplier_name (8), Text PDF · invoice_number (7), Text PDF · invoice_date (7), Text PDF · subtotal (7), Text PDF · total (7)
+**mock** most frequent misses: Text PDF · buyer_name (42), Text PDF · supplier_name (34), Multi-invoice PDF · buyer_name (12), Scan (heavy noise) · buyer_name (8), Scan (light noise) · supplier_name (8), Scan (light noise) · buyer_name (8), Multi-invoice PDF · supplier_name (8), Text PDF · invoice_number (7)
+
+## 10. Reading these numbers
+
+- **The hallucination rate is the headline safety metric.** Every value must quote verbatim evidence that grounding finds in the source; when it doesn't, the value is nulled and sent to review. A miss is recoverable in review; an invented value silently entering the ledger is not.
+- **Most validation false positives are extraction errors, not rule errors.** The 'caused by wrong extraction' column counts flags raised on invoices where a field the rule uses was extracted wrongly. Rules firing there is the intended behaviour: a misread total *should* send the record to review.
+- **Cross-source recall depends on supplier extraction.** A PDF and a spreadsheet row are only compared when invoice number *and* supplier agree, so pairs where the supplier was misread are never compared. The regex baseline gets the supplier wrong most of the time, which is why its recall is low.
+- **The regex baseline is deliberately naive** (no layout model, US/EU number ambiguity resolved by heuristics). It exists so the LLM's contribution is measured rather than assumed.
+- **Limits of this evaluation:** synthetic invoices from a handful of templates; noise is simulated, not photographed. Real-world accuracy will be lower on unusual layouts; the per-source breakdown shows where to look first (heavy scans).
 

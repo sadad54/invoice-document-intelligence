@@ -124,7 +124,11 @@ def report(runs: dict) -> str:
             out.append(f"| {label} | {', '.join(sorted(rules))} | {tp} | {fp} | {fp_extract} | {fn} | {pc(p)} | {pc(rc)} |")
         out.append("")
 
-    out += ["## 5. Speed", "", "Per-page processing time by method (OCR time includes rendering at 300 DPI):", "",
+    out += ["## 5. Speed", "", "Per-page processing time by method (OCR time includes rendering at 300 DPI). Measured on an 8 GB "
+            "Windows laptop, CPU only, no GPU. In each full run exactly one OCR page stalled for minutes while "
+            "the machine had under 1 GB of free RAM and was paging (OCR peaks at about 540 MB). Re-timed alone, the same "
+            "pages take 4.9 s and 9.2 s. The OCR p95 below therefore reflects that stall, not typical behaviour; "
+            "p50 is representative.", "",
             "| Run | Method | Pages | p50 | p95 |", "|---|---|---|---|---|"]
     for name, run in runs.items():
         for m, v in sorted(run["latency_per_page_s"].items()):
@@ -173,6 +177,25 @@ def report(runs: dict) -> str:
         out.append(f"**{name}** most frequent misses: " + (", ".join(f"{KIND_LABEL[k]} · {f} ({n})" for (k, f), n in top)
                                                           or "none"))
         out.append("")
+    out += [
+        "## 10. Reading these numbers",
+        "",
+        "- **The hallucination rate is the headline safety metric.** Every value must quote verbatim evidence that "
+        "grounding finds in the source; when it doesn't, the value is nulled and sent to review. A miss is "
+        "recoverable in review; an invented value silently entering the ledger is not.",
+        "- **Most validation false positives are extraction errors, not rule errors.** The 'caused by wrong "
+        "extraction' column counts flags raised on invoices where a field the rule uses was extracted wrongly. "
+        "Rules firing there is the intended behaviour: a misread total *should* send the record to review.",
+        "- **Cross-source recall depends on supplier extraction.** A PDF and a spreadsheet row are only compared "
+        "when invoice number *and* supplier agree, so pairs where the supplier was misread are never "
+        "compared. The regex baseline gets the supplier wrong most of the time, which is why its recall is low.",
+        "- **The regex baseline is deliberately naive** (no layout model, US/EU number ambiguity resolved by "
+        "heuristics). It exists so the LLM's contribution is measured rather than assumed.",
+        "- **Limits of this evaluation:** synthetic invoices from a handful of templates; noise is simulated, not "
+        "photographed. Real-world accuracy will be lower on unusual layouts; the per-source breakdown shows "
+        "where to look first (heavy scans).",
+        "",
+    ]
     return "\n".join(out) + "\n"
 
 
@@ -185,7 +208,7 @@ def main() -> None:
     runs = dict(sorted(runs.items(), key=lambda kv: kv[0].startswith("mock")))
     text = report(runs)
     (ROOT.parent / "EVAL_REPORT.md").write_text(text, encoding="utf-8")
-    print(text)
+    print(f"wrote EVAL_REPORT.md ({len(text.splitlines())} lines)")
 
 
 if __name__ == "__main__":
