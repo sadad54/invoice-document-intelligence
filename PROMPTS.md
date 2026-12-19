@@ -83,7 +83,7 @@ This only runs when rule-based synonym matching leaves the mapping ambiguous (no
   - **Segmentation before extraction.** I treated a 1,000-page PDF as many invoices, not one, and required boundaries to be found before extraction.
   - **Evidence grounding as a hard rule.** Every value carries a source span and page, and a value whose evidence isn't in the source is nulled. This is my definition of "doesn't invent values", and it is checked in code rather than trusted to the prompt.
   - **Per-page routing for PDFs.** The text layer is used where it exists and OCR only where it doesn't, because mixed PDFs are common.
-  - **Validation with `Decimal` and a ±0.01 tolerance,** plus duplicate detection and **cross-verification between a PDF and an Excel copy of the same invoice.**
+  - **Validation with `Decimal` and a ±0.01 tolerance,** plus duplicate detection and **cross-verification of the same invoice across sources: PDF↔PDF and PDF↔Excel/CSV.**
   - **Typed failure codes** (`CORRUPT`, `ENCRYPTED`, `UNSUPPORTED`, `EMPTY`, …), retries with exponential backoff and a dead-letter state, so a bad file never takes down a worker.
   - **Evaluation without labelled data.** A synthetic generator gives exact ground truth and planted errors, so validation-rule precision and recall can be measured, not just extraction accuracy.
   - **Groq as the default LLM provider** (free tier), with OpenAI and Anthropic kept as drop-in alternatives so reviewers can test with their own keys.

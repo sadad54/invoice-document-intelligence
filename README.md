@@ -8,7 +8,7 @@ Ingests invoices as **PDFs (text or scanned), PNG/JPEG, multi-page TIFF, XLSX/XL
 | Setup | [Running it](#running-it) |
 | API docs | `http://localhost:8000/docs` (OpenAPI, generated) and [API](#api) |
 | Architecture & trade-offs | [Architecture](#architecture), [Design decisions](#design-decisions-and-trade-offs) |
-| Tests | `backend/tests/` (73 tests, real Postgres, no network; results in [`docs/test-results.txt`](docs/test-results.txt)), `frontend/tests/` (Playwright) |
+| Tests | `backend/tests/` (74 backend tests + a Playwright end-to-end test, real Postgres, no network; results in [`docs/test-results.txt`](docs/test-results.txt)), `frontend/tests/` (Playwright) |
 | Evaluation with measured metrics | [`EVAL_REPORT.md`](EVAL_REPORT.md), reproducible via `eval/` |
 | Recorded walkthrough | [`docs/demo/walkthrough.mp4`](docs/demo/walkthrough.mp4): 3.5 min, live Groq extraction, captioned. Recorded by `frontend/demo/record-demo.js` driving the real UI |
 | Prompts & AI-use disclosure | [`PROMPTS.md`](PROMPTS.md) |
@@ -54,6 +54,11 @@ uv run pytest                                  # unit + API tests against a real
 uv run python -m eval.generator                # build the synthetic evaluation set (68 files, 625 invoices)
 uv run python -m eval.run --provider groq      # or mock / openai / anthropic; add --big for the 1,000-page PDF
 uv run python -m eval.report                   # regenerate EVAL_REPORT.md from eval/results/*.json
+
+# browser end-to-end test (needs the stack running: docker compose up, or Option B)
+cd ../frontend
+npx playwright install chromium                # first time only
+npm run test:e2e                               # upload → evidence → correct → approve → audit trail
 ```
 
 ---

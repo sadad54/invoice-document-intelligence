@@ -1,4 +1,6 @@
-# Backend test results (uv run pytest -rA), 2026-12-20
+# Test results, 2026-12-20
+
+## Backend (uv run pytest -rA)
 
 PASSED tests/test_api.py::test_auth_required
 PASSED tests/test_api.py::test_bad_files_fail_cleanly[bad.pdf-%PDF-1.4\n%%garbage-CORRUPT]
@@ -26,6 +28,7 @@ PASSED tests/test_api.py::test_search_keyword_filters_and_number
 PASSED tests/test_api.py::test_upload_multiple_and_process
 PASSED tests/test_api.py::test_upload_size_limit
 PASSED tests/test_api.py::test_workbook_with_two_sheets
+PASSED tests/test_api.py::test_xls_upload
 PASSED tests/test_extraction.py::test_column_mapping_rules
 PASSED tests/test_extraction.py::test_ground_value_accepts_ocr_spacing_differences
 PASSED tests/test_extraction.py::test_invented_value_is_nulled
@@ -74,4 +77,8 @@ PASSED tests/test_validation.py::test_tolerance_of_one_cent
 PASSED tests/test_validation.py::test_total_math
 PASSED tests/test_validation.py::test_unparseable_date_amount_currency
 
-73 passed, 0 failed (backend/tests: parsers, OCR, spreadsheets, extraction + grounding, validation, API, failure scenarios)
+74 passed, 0 failed (backend/tests: parsers, OCR, spreadsheets incl. XLS, extraction + grounding, validation, API, failure scenarios)
+
+## Frontend end-to-end (npx playwright test, against the running stack)
+
+tests/review-flow.spec.ts: upload, review evidence, correct and approve an invoice: 1 passed (17.1s)

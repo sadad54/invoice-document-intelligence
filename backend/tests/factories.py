@@ -101,6 +101,21 @@ def xlsx(rows: list[list] = INVOICE_ROWS, title_rows: int = 2) -> bytes:
     return buf.getvalue()
 
 
+def xls(rows: list[list] = INVOICE_ROWS) -> bytes:
+    """Legacy Excel 97-2003 (.xls, BIFF8) workbook."""
+    import xlwt
+
+    wb = xlwt.Workbook()
+    ws = wb.add_sheet("Invoices")
+    ws.write(0, 0, "Legacy export")
+    for r, row in enumerate(rows, start=2):
+        for c, v in enumerate(row):
+            ws.write(r, c, v)
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
 def csv_bytes(rows: list[list] = INVOICE_ROWS, delimiter: str = ";", encoding: str = "cp1252") -> bytes:
     lines = [delimiter.join(str(c) for c in r) for r in rows]
     return ("\n".join(lines) + "\n").encode(encoding)

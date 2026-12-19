@@ -193,6 +193,13 @@ def test_cross_verification_agreement_is_recorded(client):
     assert "cross_verified" in rules_of(inv)
 
 
+def test_xls_upload(client):
+    doc_id = upload(client, ("legacy.xls", f.xls()))[0]["document_id"]
+    invs = results(client, doc_id)["invoices"]
+    assert [i["invoice_number"] for i in invs] == ["INV-1001", "GX-2002"]
+    assert invs[0]["total"] == "84.00" and len(invs[0]["line_items"]) == 2
+
+
 def test_csv_upload(client):
     doc_id = upload(client, ("export.csv", f.csv_bytes()))[0]["document_id"]
     assert [i["invoice_number"] for i in results(client, doc_id)["invoices"]] == ["INV-1001", "GX-2002"]
