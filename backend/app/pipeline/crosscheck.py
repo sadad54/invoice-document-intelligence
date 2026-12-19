@@ -1,7 +1,8 @@
 """Duplicate detection and cross-verification between sources.
 
 - Same invoice (normalised supplier + invoice number) twice in the same kind of source (two PDFs, or
-  twice inside one file) -> `duplicate_invoice` error.
+  twice inside one file) -> `duplicate_invoice` error on the later one; if the copies disagree on any
+  amount/date/currency, also `cross_source_mismatch` on both (PDF-PDF cross-verification).
 - Same invoice in a PDF/image and in a spreadsheet -> cross-verification: every shared field is compared
   and disagreements become `cross_source_mismatch` errors on both records; agreement is recorded as info.
 """
@@ -49,18 +50,19 @@ def crosscheck_invoice(session: Session, inv: Invoice) -> list[Issue]:
             continue
         ref = {"other_invoice_id": str(other.id), "other_document_id": str(other.document_id),
                "other_filename": other_name}
-        if _family(my_kind) == _family(other_kind):
-            where = "in the same file" if other.document_id == inv.document_id else f"in {other_name}"
-            # Only the later record is flagged, so the original stays clean.
-            if (other.created_at, str(other.id)) < (inv.created_at or other.created_at, str(inv.id)):
-                issues.append(Issue("duplicate_invoice", "error", "invoice_number",
-                                    f"Duplicate of invoice {other.invoice_number} {where}", ref))
-            continue
         mismatches = []
         for col in COMPARED:
             a, b = getattr(inv, col), getattr(other, col)
             if _differs(a, b):
                 mismatches.append({"field": col, "this": str(a), "other": str(b)})
+        if _family(my_kind) == _family(other_kind):
+            where = "in the same file" if other.document_id == inv.document_id else f"in {other_name}"
+            # Only the later record is flagged as the duplicate, so the original stays clean.
+            if (other.created_at, str(other.id)) < (inv.created_at or other.created_at, str(inv.id)):
+                issues.append(Issue("duplicate_invoice", "error", "invoice_number",
+                                    f"Duplicate of invoice {other.invoice_number} {where}", ref))
+            if not mismatches:
+                continue  # PDF-PDF copies that disagree fall through to the mismatch check below
         if mismatches:
             for m in mismatches:
                 issues.append(Issue("cross_source_mismatch", "error", m["field"].replace("_norm", "_name"),

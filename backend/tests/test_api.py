@@ -157,6 +157,18 @@ def test_duplicate_invoice_across_pdfs(client):
     assert "duplicate_invoice" in rules_of(inv)
 
 
+def test_cross_verification_pdf_vs_pdf(client):
+    first = upload(client, ("a.pdf", f.text_pdf([f.INVOICE_A])))[0]["document_id"]
+    changed = f.INVOICE_A.replace("Total: 84.00", "Total: 85.00")
+    second = upload(client, ("a-copy.pdf", f.text_pdf([changed])))[0]["document_id"]
+    inv = results(client, second)["invoices"][0]
+    assert {"duplicate_invoice", "cross_source_mismatch"} <= set(rules_of(inv))
+    assert [e["field"] for e in inv["validation_errors"] if e["rule"] == "cross_source_mismatch"] == ["total"]
+    original = results(client, first)["invoices"][0]
+    assert "cross_source_mismatch" in rules_of(original)  # mirrored onto the first copy
+    assert "duplicate_invoice" not in rules_of(original)
+
+
 def test_cross_verification_pdf_vs_excel(client):
     pdf_doc = upload(client, ("a.pdf", f.text_pdf([f.INVOICE_A])))[0]["document_id"]
     rows = [r[:] for r in f.INVOICE_ROWS]

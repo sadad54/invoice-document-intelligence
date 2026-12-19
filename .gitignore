@@ -22,3 +22,5 @@ frontend/test-results/
 frontend/playwright-report/
 backend/eval/data/
 .cache/
+demo-files/
+frontend/demo/out*/
