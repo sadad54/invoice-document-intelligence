@@ -99,6 +99,7 @@ def upgrade() -> None:
     sa.Column('method', sa.String(length=20), nullable=False),
     sa.Column('ocr_confidence', sa.Float(), nullable=True),
     sa.Column('processing_ms', sa.Integer(), nullable=True),
+    sa.Column('meta', postgresql.JSONB(astext_type=sa.Text()), nullable=False),
     sa.ForeignKeyConstraint(['document_id'], ['documents.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('document_id', 'page_no')

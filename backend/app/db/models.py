@@ -94,6 +94,8 @@ class Page(Base):
     method: Mapped[str] = mapped_column(String(20))  # text_layer | ocr | spreadsheet
     ocr_confidence: Mapped[float | None] = mapped_column(Float)
     processing_ms: Mapped[int | None] = mapped_column(Integer)
+    # Spreadsheets: {"header": [...], "rows": [[...]], "header_row": n}; OCR pages: preprocessing used
+    meta: Mapped[dict] = mapped_column(JSONB, default=dict)
 
     document: Mapped[Document] = relationship(back_populates="pages")
 
