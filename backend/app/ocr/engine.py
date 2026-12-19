@@ -52,19 +52,29 @@ def _lines_in_reading_order(boxes: list) -> list[tuple[str, float]]:
 
 
 class RapidOcrEngine:
-    _local = threading.local()
+    """One shared ONNX session, one inference at a time.
+
+    ONNX Runtime already uses every core inside a single inference, so parallel sessions add memory
+    (each ~300-500 MB on a full page) without adding throughput; on an 8 GB machine they caused
+    allocation failures. Page rendering and preprocessing still run in parallel around this lock.
+    """
+
+    _lock = threading.Lock()
+    _eng = None
+
+    # Detection runs on the page scaled so its longer side is at most this many pixels.
+    DET_MAX_SIDE = 1600
 
     def _engine(self):
-        eng = getattr(self._local, "engine", None)
-        if eng is None:
+        if RapidOcrEngine._eng is None:
             from rapidocr_onnxruntime import RapidOCR
 
-            eng = RapidOCR()
-            self._local.engine = eng
-        return eng
+            RapidOcrEngine._eng = RapidOCR(det_limit_side_len=self.DET_MAX_SIDE, det_limit_type="max")
+        return RapidOcrEngine._eng
 
     def _run(self, img: np.ndarray) -> tuple[str, float, int]:
-        result, _ = self._engine()(img)
+        with self._lock:
+            result, _ = self._engine()(img)
         if not result:
             return "", 0.0, 0
         lines = _lines_in_reading_order(result)
@@ -73,6 +83,8 @@ class RapidOcrEngine:
 
     def recognize(self, img: np.ndarray) -> OcrResult:
         try:
+            if preprocess.to_gray(img).std() < 2.0:  # blank page: nothing to read, don't run the model
+                return OcrResult(text="", confidence=0.0, meta={"blank": True})
             gray, meta = preprocess.clean(img)
             text, conf, n = self._run(gray)
             meta["variant"] = "gray"

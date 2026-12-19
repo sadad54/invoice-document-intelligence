@@ -28,6 +28,34 @@ def page_count(data: bytes) -> int:
     return open_pdf(data).page_count
 
 
+def layout_text(page: pymupdf.Page) -> str:
+    """Rebuild visual lines from word boxes so table rows stay on one line ("Item  2  4.50  9.00").
+    Plain get_text() emits each table cell as its own line, which breaks row-level evidence."""
+    words = page.get_text("words", sort=True)
+    if not words:
+        return ""
+    words.sort(key=lambda w: ((w[1] + w[3]) / 2, w[0]))
+    lines: list[list] = []
+    for w in words:
+        yc = (w[1] + w[3]) / 2
+        height = max(w[3] - w[1], 1)
+        if lines and abs(lines[-1][0] - yc) < height * 0.5:
+            lines[-1][1].append(w)
+        else:
+            lines.append([yc, [w]])
+    out = []
+    for _, ws in lines:
+        ws.sort(key=lambda w: w[0])
+        parts, prev_x1 = [], None
+        for w in ws:
+            if prev_x1 is not None:
+                parts.append("  " if w[0] - prev_x1 > 6 else " ")
+            parts.append(w[4])
+            prev_x1 = w[2]
+        out.append("".join(parts))
+    return "\n".join(out)
+
+
 def _render(page: pymupdf.Page, dpi: int) -> np.ndarray:
     pix = page.get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY, alpha=False)
     return np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width)
@@ -45,7 +73,7 @@ def parse_pdf(data: bytes, progress: ProgressFn = no_progress) -> list[ParsedPag
     for i in range(total):
         t0 = time.perf_counter()
         try:
-            text = doc[i].get_text("text", sort=True).strip()
+            text = layout_text(doc[i]).strip()
         except Exception as e:  # noqa: BLE001 - one damaged page shouldn't sink the file
             text = ""
             results[i] = ParsedPage(i + 1, "", "text_layer", meta={"error": f"page unreadable: {e}"})
