@@ -128,7 +128,8 @@ def pct(values: list[float], p: float) -> float | None:
 
 # --- main -----------------------------------------------------------------------------------------
 
-def run(data_dir: Path, provider: str, include_big: bool, limit_kinds: set[str] | None) -> dict:
+def run(data_dir: Path, provider: str, include_big: bool, limit_kinds: set[str] | None,
+        max_text_pdfs: int | None = None) -> dict:
     setup_env(provider, f"docintel_eval_{provider}")
     reset_db()
     from fastapi.testclient import TestClient
@@ -142,6 +143,14 @@ def run(data_dir: Path, provider: str, include_big: bool, limit_kinds: set[str] 
     files = [f for f in manifest["files"] if include_big or f["kind"] != "big_pdf"]
     if limit_kinds:
         files = [f for f in files if f["kind"] in limit_kinds]
+    if max_text_pdfs is not None:
+        # LLM free tiers cap requests per day: keep the first N text PDFs (+ their re-sent duplicates).
+        def keep(f):
+            if f["kind"] != "text_pdf":
+                return True
+            num = int("".join(ch for ch in Path(f["file"]).stem.split("_")[0] if ch.isdigit()) or 0)
+            return num <= max_text_pdfs
+        files = [f for f in files if keep(f)]
     # Upload order matters for duplicate detection: originals before re-sent copies, PDFs before exports.
     order = {"text_pdf": 0, "scan_light": 1, "scan_heavy": 1, "batch_pdf": 2, "xlsx": 3, "csv": 3, "broken": 4,
              "big_pdf": 5}
@@ -266,9 +275,10 @@ if __name__ == "__main__":
     ap.add_argument("--provider", default="groq", choices=["groq", "openai", "anthropic", "mock"])
     ap.add_argument("--big", action="store_true", help="include the 1,000-page PDF")
     ap.add_argument("--kinds", default="", help="comma-separated subset of file kinds")
+    ap.add_argument("--max-text-pdfs", type=int, default=None, help="only text PDFs inv0001..N (quota-limited runs)")
     ap.add_argument("--tag", default="", help="suffix for the results file")
     a = ap.parse_args()
-    out = run(Path(a.data), a.provider, a.big, set(filter(None, a.kinds.split(","))) or None)
+    out = run(Path(a.data), a.provider, a.big, set(filter(None, a.kinds.split(","))) or None, a.max_text_pdfs)
     dest = ROOT / "eval" / "results" / f"{a.provider}{('_' + a.tag) if a.tag else ''}.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=1, default=str))

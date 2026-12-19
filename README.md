@@ -8,9 +8,9 @@ Ingests invoices as **PDFs (text or scanned), PNG/JPEG, multi-page TIFF, XLSX/XL
 | Setup | [Running it](#running-it) |
 | API docs | `http://localhost:8000/docs` (OpenAPI, generated) and [API](#api) |
 | Architecture & trade-offs | [Architecture](#architecture), [Design decisions](#design-decisions-and-trade-offs) |
-| Tests | `backend/tests/` (71 tests, real Postgres, no network), `frontend/tests/` (Playwright) |
+| Tests | `backend/tests/` (72 tests, real Postgres, no network; results in [`docs/test-results.txt`](docs/test-results.txt)), `frontend/tests/` (Playwright) |
 | Evaluation with measured metrics | [`EVAL_REPORT.md`](EVAL_REPORT.md), reproducible via `eval/` |
-| Walkthrough | [`docs/WALKTHROUGH_SCRIPT.md`](docs/WALKTHROUGH_SCRIPT.md) (recording linked in submission) |
+| Recorded walkthrough | [`docs/demo/walkthrough.mp4`](docs/demo/walkthrough.mp4): 3.5 min, live Groq extraction, captioned. Recorded by `frontend/demo/record-demo.js` driving the real UI |
 | Prompts & AI-use disclosure | [`PROMPTS.md`](PROMPTS.md) |
 
 ---
@@ -95,8 +95,87 @@ uv run python -m eval.report                   # regenerate EVAL_REPORT.md from 
 3. **Segment.** In multi-invoice PDFs, rules ("Page 1 of N", invoice-number changes, continuation markers) decide most boundaries. Only pages with no signal go to a small, cheap LLM classifier.
 4. **Extract** (`llm` queue). Each invoice gets one strict-JSON-schema LLM call that returns every field **as printed**, together with a **verbatim evidence snippet and a page number**. Spreadsheets skip the LLM: columns are mapped by synonym, with an LLM fallback only for ambiguous headers. Evidence there is `Sheet!row N: Header = value`.
 5. **Ground.** Code checks that each evidence snippet occurs in the page text and that the value occurs inside it. If not, the value is **discarded** and flagged, so a hallucinated value cannot be stored silently.
-6. **Validate.** `Decimal` arithmetic with ±0.01 tolerance: line math, lines vs. subtotal and total, subtotal + tax = total, date sanity, currency, required fields, low confidence. Then **duplicate detection** and **PDF ↔ spreadsheet cross-verification**, with a mismatch flagged on both records.
+6. **Validate.** `Decimal` arithmetic with ±0.01 tolerance: line math, lines vs. subtotal and total, subtotal + tax = total, date sanity, currency, required fields, low confidence. Then **duplicate detection** and **cross-verification**: PDF ↔ Excel/CSV copies *and* PDF ↔ PDF copies of the same invoice are compared field by field (supplier, date, currency, subtotal, tax, total). A disagreement is flagged on both records, and agreement is recorded as `cross_verified`.
 7. **Index.** Text chunks and invoice summaries are embedded with `bge-small-en-v1.5` (local, 384-dim) into pgvector (HNSW), alongside a generated `tsvector` column (GIN).
+
+### Database schema
+
+All tables are in PostgreSQL 16, created by Alembic migrations (`backend/alembic/versions/`). Money is stored as `NUMERIC(18,2)` and compared with `Decimal`.
+
+```mermaid
+erDiagram
+    documents ||--o{ jobs : "processing history"
+    documents ||--o{ pages : "extracted text"
+    documents ||--o{ invoices : "contains (1..n after segmentation)"
+    documents ||--o{ chunks : "search index"
+    invoices  ||--o{ line_items : has
+    invoices  ||--o{ validation_errors : flagged
+    invoices  ||--o{ corrections : "audit trail"
+    invoices  |o--o{ chunks : summarised
+
+    documents { uuid id PK
+        text filename
+        text file_kind "pdf | image | spreadsheet"
+        char64 sha256 UK "dedupe"
+        int page_count
+        int pages_done "live progress"
+        text status "queued|processing|completed|needs_review|failed"
+        text stage
+        text error_code "CORRUPT|ENCRYPTED|UNSUPPORTED|EMPTY|..." }
+    jobs { uuid id PK
+        uuid document_id FK
+        text stage "parse | extract"
+        text status "queued|running|retrying|succeeded|failed|dead"
+        int attempts
+        jsonb timings }
+    pages { bigint id PK
+        uuid document_id FK
+        int page_no "UK with document_id"
+        text text
+        text method "text_layer | ocr | spreadsheet"
+        float ocr_confidence
+        jsonb meta "sheet header/rows, OCR variant" }
+    invoices { uuid id PK
+        uuid document_id FK
+        int page_start
+        int page_end
+        text invoice_number_norm "IX with supplier_norm"
+        text supplier_norm
+        date invoice_date
+        char3 currency
+        numeric subtotal
+        numeric tax
+        numeric total
+        jsonb fields "value, normalized, confidence, evidence{text,page}, grounded"
+        text review_status "ok|needs_review|corrected|approved"
+        float min_confidence }
+    line_items { bigint id PK
+        uuid invoice_id FK
+        text description
+        numeric quantity
+        numeric unit_price
+        numeric amount
+        jsonb evidence }
+    validation_errors { bigint id PK
+        uuid invoice_id FK
+        text rule
+        text severity "error|warning|info"
+        text field
+        jsonb details }
+    corrections { bigint id PK
+        uuid invoice_id FK
+        text field
+        jsonb old_value
+        jsonb new_value
+        text user }
+    chunks { bigint id PK
+        uuid document_id FK
+        uuid invoice_id FK
+        vector384 embedding "HNSW cosine"
+        tsvector tsv "generated, GIN" }
+```
+
+Typed columns hold everything that is filtered, sorted or compared (number, supplier, date, amounts, status), so those queries use indexes. The full per-field detail (raw value as printed, evidence, confidence, grounding result) is in `invoices.fields` (JSONB), so the API can return it without joins.
 
 ### Reliability
 
