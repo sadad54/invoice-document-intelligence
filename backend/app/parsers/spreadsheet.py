@@ -74,7 +74,7 @@ def _excel_frames(data: bytes, fmt: str) -> tuple[dict[str, list[list[str]]], di
     engine = "openpyxl" if fmt == "xlsx" else "xlrd"
     try:
         sheets = pd.read_excel(io.BytesIO(data), sheet_name=None, header=None, engine=engine, dtype=object)
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         msg = str(e).lower()
         if "encrypt" in msg or "password" in msg:
             raise DocError(ErrorCode.ENCRYPTED, "Workbook is password-protected") from e

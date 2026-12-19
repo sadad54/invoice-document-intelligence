@@ -68,7 +68,7 @@ def sniff(data: bytes, filename: str) -> FileType:
         detected = FileType("image", "image/png", "png")
     elif head.startswith(b"\xff\xd8\xff"):
         detected = FileType("image", "image/jpeg", "jpeg")
-    elif head.startswith(b"II*\x00") or head.startswith(b"MM\x00*"):
+    elif head.startswith((b"II*\x00", b"MM\x00*")):
         detected = FileType("image", "image/tiff", "tiff")
     elif head.startswith(b"PK\x03\x04"):
         try:

@@ -86,7 +86,7 @@ class RapidOcrEngine:
             return OcrResult(text=text, confidence=round(conf, 4), meta=meta)
         except DocError:
             raise
-        except Exception as e:  # noqa: BLE001 - surface as a typed error, never crash the worker
+        except Exception as e:
             raise DocError(ErrorCode.OCR_FAILED, f"OCR failed: {e}") from e
 
 

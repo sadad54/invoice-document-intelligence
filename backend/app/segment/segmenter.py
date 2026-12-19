@@ -13,10 +13,10 @@ from app.extract.llm import LlmClient
 from app.extract.normalize import norm_invoice_number
 from app.extract.schema import BOUNDARY_SCHEMA
 
-PAGE_OF = re.compile(r"\bpage\s*(\d{1,4})\s*(?:of|/)\s*(\d{1,4})\b", re.I)
-INV_NO = re.compile(r"invoice\s*(?:no\.?|number|num|#)\s*[:#.]?\s*([A-Z0-9][A-Z0-9\-/_.]{1,30})", re.I)
-TITLE = re.compile(r"\b(?:tax\s+)?invoice\b", re.I)
-CONTINUED = re.compile(r"\bcontinued\b|\bcont'?d\b", re.I)
+PAGE_OF = re.compile(r"\bpage\s*(\d{1,4})\s*(?:of|/)\s*(\d{1,4})\b", re.IGNORECASE)
+INV_NO = re.compile(r"invoice\s*(?:no\.?|number|num|#)\s*[:#.]?\s*([A-Z0-9][A-Z0-9\-/_.]{1,30})", re.IGNORECASE)
+TITLE = re.compile(r"\b(?:tax\s+)?invoice\b", re.IGNORECASE)
+CONTINUED = re.compile(r"\bcontinued\b|\bcont'?d\b", re.IGNORECASE)
 
 
 @dataclass

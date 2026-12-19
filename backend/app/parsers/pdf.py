@@ -15,7 +15,7 @@ from app.parsers.base import ParsedPage, ProgressFn, no_progress
 def open_pdf(data: bytes) -> pymupdf.Document:
     try:
         doc = pymupdf.open(stream=data, filetype="pdf")
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         raise DocError(ErrorCode.CORRUPT, f"Cannot open PDF: {e}") from e
     if doc.needs_pass and not doc.authenticate(""):
         raise DocError(ErrorCode.ENCRYPTED, "PDF is password-protected")

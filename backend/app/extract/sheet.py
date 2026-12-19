@@ -101,7 +101,7 @@ def extract_sheet(page_no: int, sheet_name: str, meta: dict, llm: LlmClient | No
         i = mapping.get(field)
         return row[i].strip() or None if i is not None and i < len(row) else None
 
-    groups: "OrderedDict[str, list[tuple[int, list[str]]]]" = OrderedDict()
+    groups: OrderedDict[str, list[tuple[int, list[str]]]] = OrderedDict()
     for rn, row in zip(row_numbers, rows, strict=True):
         if not any(row):
             continue
