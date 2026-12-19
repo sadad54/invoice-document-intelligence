@@ -1,0 +1,4561 @@
+{
+ "provider": "mock",
+ "files": 39,
+ "total_wall_s": 71.6,
+ "invoices": [
+  {
+   "file": "pdf/inv0001.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0001",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1003",
+     "got": "SI-2026-1003",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-05-05",
+     "got": "2026-05-05",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-05-19",
+     "got": "2026-05-19",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "27 Thomas Skyway, Port Nicoleshire, HR5 9TD",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Adams-Sharp",
+     "got": "Invoice Number: SI-2026-1003",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "8412.89",
+     "got": "8412.89",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "420.64",
+     "got": "420.64",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "8833.53",
+     "got": "8833.53",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    5,
+    5,
+    5
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "pdf/inv0002.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0002",
+   "matched": true,
+   "planted": [
+    "cross_mismatch"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1005",
+     "got": "2026/1005",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-10-13",
+     "got": "2026-10-13",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-11-27",
+     "got": "2026-11-27",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Woods-Osborne PLC",
+     "got": "33 Evans Burgs, Port Leonardfort, DG9 7QQ",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Burton, Bell and Knight",
+     "got": "Invoice No: 2026/1005",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "6832.88",
+     "got": "6832.88",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "6832.88",
+     "got": "6832.88",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    6,
+    6,
+    6
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "pdf/inv0003.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0003",
+   "matched": true,
+   "planted": [
+    "wrong_total"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1011",
+     "got": "2026/1011",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-01-12",
+     "got": "2026-01-12",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-03-13",
+     "got": "2026-03-13",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Woods-Osborne PLC",
+     "got": "33 Evans Burgs, Port Leonardfort, DG9 7QQ",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Hayes, Dennis and Wong",
+     "got": "Invoice No: 2026/1011",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "7315.66",
+     "got": "7315.66",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "7317.16",
+     "got": "7317.16",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    6,
+    6,
+    6
+   ],
+   "rules": [
+    "total_math"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "pdf/inv0004.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0004",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01018",
+     "got": "INV-01018",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-07-03",
+     "got": "2026-07-03",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-09-01",
+     "got": "2026-09-01",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Quinn and Sons PLC",
+     "got": "Quinn and Sons PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Jenkins and Sons",
+     "got": "Invoice # INV-01018",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "42280.74",
+     "got": "42280.74",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "8456.15",
+     "got": "8456.15",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "50736.89",
+     "got": "50736.89",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    4,
+    4,
+    4
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "pdf/inv0005.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0005",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01024",
+     "got": "INV-01024",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-11-09",
+     "got": "2026-11-09",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-12-24",
+     "got": "2026-12-24",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Payne, Cameron and Flynn Inc",
+     "got": "Flat 95E, Connor Vista, Turnermouth, LS41 1PL",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Dale PLC",
+     "got": "Invoice Number: INV-01024",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "1125.94",
+     "got": "1125.94",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "225.19",
+     "got": "225.19",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "1351.13",
+     "got": "1351.13",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    3,
+    3,
+    3
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "pdf/inv0006.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0006",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1026",
+     "got": "SI-2026-1026",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-09-04",
+     "got": "2026-09-04",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-11-03",
+     "got": "2026-11-03",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Hayes Ltd PLC",
+     "got": "Hayes Ltd PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "O'Neill, Long and Richardson",
+     "got": "Invoice # SI-2026-1026",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "385.36",
+     "got": "385.36",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "19.27",
+     "got": "19.27",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "404.63",
+     "got": "404.63",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    1,
+    1,
+    1
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "pdf/inv0007.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0007",
+   "matched": true,
+   "planted": [
+    "cross_mismatch"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1028",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-06-24",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-07-08",
+     "got": "2026-07-08",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Kay, Gibson and Ellis Ltd",
+     "got": "86 Hall Motorway, Cliffordbury, L19 8UP",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Duffy, Leonard and Whitehouse",
+     "got": "No. 2026/1028",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "158776.27",
+     "got": "158776.27",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "158776.27",
+     "got": "158776.27",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    39,
+    39,
+    39
+   ],
+   "rules": [
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "pdf/inv0008.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0008",
+   "matched": true,
+   "planted": [
+    "line_math"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1032",
+     "got": "SI-2026-1032",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-01-15",
+     "got": "2026-01-15",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-03-01",
+     "got": "2026-03-01",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "27 Thomas Skyway, Port Nicoleshire, HR5 9TD",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "George, Bates and Thomas",
+     "got": "Invoice Number: SI-2026-1032",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "1803.12",
+     "got": "1803.12",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "90.16",
+     "got": "90.16",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "1893.28",
+     "got": "1893.28",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    4,
+    4,
+    4
+   ],
+   "rules": [
+    "line_math"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "pdf/inv0009.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0009",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1041",
+     "got": "SI-2026-1041",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-08-04",
+     "got": "2026-08-04",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-09-03",
+     "got": "2026-09-03",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Clarke, Brown and Coates Limited",
+     "got": "33 Tony Forest, Donnabury, N4J 2BQ",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Buckley PLC",
+     "got": "Invoice Number: SI-2026-1041",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "EUR",
+     "got": "EUR",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "264.78",
+     "got": "264.78",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "26.48",
+     "got": "26.48",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "291.26",
+     "got": "291.26",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    3,
+    3,
+    3
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "pdf/inv0010.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0010",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1043",
+     "got": "2026/1043",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-10-12",
+     "got": "2026-10-12",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-10-26",
+     "got": "2026-10-26",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Norton-Wade",
+     "got": "528 Debra Hills, Lake Elliothaven, DA5 8XW",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Carter Inc",
+     "got": "Invoice No. 2026/1043",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "9090.20",
+     "got": "9090.20",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "1818.04",
+     "got": "1818.04",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "10908.24",
+     "got": "10908.24",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    6,
+    6,
+    6
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "pdf/inv0011.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0011",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01048",
+     "got": "INV-01048",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-08-20",
+     "got": "2026-08-20",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-10-19",
+     "got": "2026-10-19",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Quinn and Sons PLC",
+     "got": "Quinn and Sons PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Rose-Simpson",
+     "got": "Invoice # INV-01048",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "16075.36",
+     "got": "16075.36",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "3215.07",
+     "got": "3215.07",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "19290.43",
+     "got": "19290.43",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    4,
+    4,
+    4
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "pdf/inv0012.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0012",
+   "matched": true,
+   "planted": [
+    "cross_mismatch"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01052",
+     "got": "INV-01052",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-06-05",
+     "got": "2026-06-05",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-06-19",
+     "got": "2026-06-19",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Yates PLC Ltd",
+     "got": "Yates PLC Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Lewis, Marshall and Price",
+     "got": "Invoice # INV-01052",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "EUR",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "2781.30",
+     "got": "30.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "556.26",
+     "got": "556.26",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "3337.56",
+     "got": "56.00",
+     "ok": false,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    2,
+    2,
+    3
+   ],
+   "rules": [
+    "cross_source_mismatch",
+    "lines_vs_subtotal",
+    "total_math"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "duplicates/inv0001_dup.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0001_dup",
+   "matched": true,
+   "planted": [
+    "duplicate"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1003",
+     "got": "SI-2026-1003",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-05-05",
+     "got": "2026-05-05",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-05-19",
+     "got": "2026-05-19",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "27 Thomas Skyway, Port Nicoleshire, HR5 9TD",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Adams-Sharp",
+     "got": "Invoice Number: SI-2026-1003",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "8412.89",
+     "got": "8412.89",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "420.64",
+     "got": "420.64",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "8833.53",
+     "got": "8833.53",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    5,
+    5,
+    5
+   ],
+   "rules": [
+    "duplicate_invoice"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "duplicates/inv0002_dup.pdf",
+   "kind": "text_pdf",
+   "invoice_id": "inv0002_dup",
+   "matched": true,
+   "planted": [
+    "duplicate"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1005",
+     "got": "2026/1005",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-10-13",
+     "got": "2026-10-13",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-11-27",
+     "got": "2026-11-27",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Woods-Osborne PLC",
+     "got": "33 Evans Burgs, Port Leonardfort, DG9 7QQ",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Burton, Bell and Knight",
+     "got": "Invoice No: 2026/1005",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "6832.88",
+     "got": "6832.88",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "6832.88",
+     "got": "6832.88",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    6,
+    6,
+    6
+   ],
+   "rules": [
+    "duplicate_invoice"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_heavy/inv0049.pdf",
+   "kind": "scan_heavy",
+   "invoice_id": "inv0049",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1220",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-01-22",
+     "got": "2026-01-22",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-03-23",
+     "got": "2026-03-23",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Kay, Gibson and Ellis Ltd",
+     "got": "Kay, Gibson and Ellis Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Walton, Barrett and Jones",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "1270.86",
+     "got": "86.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "1270.86",
+     "got": "0.00",
+     "ok": false,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    0,
+    3,
+    4
+   ],
+   "rules": [
+    "lines_vs_subtotal",
+    "required_missing",
+    "total_math"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_heavy/inv0050.png",
+   "kind": "scan_heavy",
+   "invoice_id": "inv0050",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01225",
+     "got": "INV-01225",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-08-04",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-09-18",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Payne, Cameron and Flynn Inc",
+     "got": "Flat 95E,ConnorVista.Tuermouth,LS411PL",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Whitehouse-Little",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "11446.63",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "2289.33",
+     "got": "33.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "13735.96",
+     "got": "13735.96",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    0,
+    3,
+    4
+   ],
+   "rules": [
+    "lines_vs_total",
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_heavy/inv0051.tiff",
+   "kind": "scan_heavy",
+   "invoice_id": "inv0051",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1228",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-08-31",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-10-30",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Clarke, Brown and Coates Limited",
+     "got": "Bill To",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Lynch-Kaur",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "EUR",
+     "got": "EUR",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "324.02",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "32.40",
+     "got": "324.02",
+     "ok": false,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "356.42",
+     "got": "32.40",
+     "ok": false,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    0,
+    0,
+    4
+   ],
+   "rules": [
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_heavy/inv0052.pdf",
+   "kind": "scan_heavy",
+   "invoice_id": "inv0052",
+   "matched": true,
+   "planted": [
+    "wrong_total"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1237",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-02-10",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-02-24",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Ross, Roberts and Page Inc",
+     "got": "Bill To",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Morgan-Brookes",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "659.34",
+     "got": "659.34",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "65.93",
+     "got": "65.93",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "726.77",
+     "got": "726.77",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    0,
+    1,
+    3
+   ],
+   "rules": [
+    "line_math",
+    "lines_vs_subtotal",
+    "required_missing",
+    "total_math"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_heavy/inv0053.pdf",
+   "kind": "scan_heavy",
+   "invoice_id": "inv0053",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1241",
+     "got": "2026/1241",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-02-03",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-03-20",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Woods-Osborne PLC",
+     "got": "33 Evans Burgs,Pon Leonardfor,DG9 7QQ",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Robinson LLC",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "341.06",
+     "got": "341.06",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "341.06",
+     "got": "341.06",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    2,
+    2,
+    2
+   ],
+   "rules": [
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_heavy/inv0054.png",
+   "kind": "scan_heavy",
+   "invoice_id": "inv0054",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1246",
+     "got": "Si-2026-1246",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-11-12",
+     "got": "2026-11-12",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-12-12",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "BiTo:",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Lee Ltd",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "3920.88",
+     "got": "88.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "196.04",
+     "got": "196.04",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "4116.92",
+     "got": "4116.92",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    0,
+    1,
+    4
+   ],
+   "rules": [
+    "lines_vs_subtotal",
+    "total_math"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_heavy/inv0055.tiff",
+   "kind": "scan_heavy",
+   "invoice_id": "inv0055",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1252",
+     "got": "2026/1252",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-08-20",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-09-03",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Wells-Byrne LLC",
+     "got": "Wells-Byrne LLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Woods, Gibbons and Godfrey",
+     "got": ":",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "8511.52",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "52.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "8511.52",
+     "got": "0.00",
+     "ok": false,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    0,
+    1,
+    5
+   ],
+   "rules": [
+    "lines_vs_total",
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_heavy/inv0056.pdf",
+   "kind": "scan_heavy",
+   "invoice_id": "inv0056",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1257",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-11-24",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2027-01-08",
+     "got": "2027-01-08",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Curtis Group Ltd",
+     "got": "497Edwards Skyway,Danieimouth.DA97BH",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Smart Inc",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "1037.51",
+     "got": "1037.51",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "207.50",
+     "got": "207.50",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "1245.01",
+     "got": "1245.01",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    5,
+    5,
+    5
+   ],
+   "rules": [
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_light/inv0041.pdf",
+   "kind": "scan_light",
+   "invoice_id": "inv0041",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01191",
+     "got": "INV-01191",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-04-29",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-05-13",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Payne, Cameron and Flynn Inc",
+     "got": "Flat95E,ConnorVista,Turnermouth,LS411PL",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Bennett-Phillips",
+     "got": "InvoiceNumber:INV-01191",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "3363.86",
+     "got": "3363.86",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "672.77",
+     "got": "672.77",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "4036.63",
+     "got": "4036.63",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    2,
+    2,
+    2
+   ],
+   "rules": [
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_light/inv0042.png",
+   "kind": "scan_light",
+   "invoice_id": "inv0042",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1193",
+     "got": "Sl-2026-1193",
+     "ok": false,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-01-26",
+     "got": "2026-01-26",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-02-25",
+     "got": "2026-02-25",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "27ThomasSkyway,PortNicoleshire,HR59TD",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Thomas Ltd",
+     "got": "InvoiceNumber:Sl-2026-1193",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "878.72",
+     "got": "878.72",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "43.94",
+     "got": "43.94",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "922.66",
+     "got": "922.66",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    3,
+    3,
+    3
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_light/inv0043.tiff",
+   "kind": "scan_light",
+   "invoice_id": "inv0043",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1199",
+     "got": "2026/1199",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-06-24",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-07-24",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Wells-Byrne LLC",
+     "got": "159KathleenForest,NorthTracychester,1YE",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Singh and Sons",
+     "got": "InvoiceNo:2026/1199",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "270.86",
+     "got": "270.86",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "270.86",
+     "got": "270.86",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    2,
+    2,
+    2
+   ],
+   "rules": [
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_light/inv0044.pdf",
+   "kind": "scan_light",
+   "invoice_id": "inv0044",
+   "matched": true,
+   "planted": [
+    "wrong_total"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1205",
+     "got": "Sl-2026-1205",
+     "ok": false,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-07-29",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-09-12",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Clarke, Brown and Coates Limited",
+     "got": "Bill To:",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Bentley-Lawson",
+     "got": ":",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "EUR",
+     "got": "EUR",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "2116.00",
+     "got": "0.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "211.60",
+     "got": "211.60",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "2337.60",
+     "got": "60.00",
+     "ok": false,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    0,
+    0,
+    1
+   ],
+   "rules": [
+    "required_missing",
+    "total_math"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_light/inv0045.pdf",
+   "kind": "scan_light",
+   "invoice_id": "inv0045",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1207",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-07-28",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-08-11",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Matthews-Webb Ltd",
+     "got": "1ChloeEstates,WestGraceton,B98EQ",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Johnson-Hill",
+     "got": "No.2026/1207",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "EUR",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "25907.52",
+     "got": "52.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "3886.13",
+     "got": "13.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "29793.65",
+     "got": "65.00",
+     "ok": false,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    2,
+    2,
+    5
+   ],
+   "rules": [
+    "lines_vs_subtotal",
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_light/inv0046.png",
+   "kind": "scan_light",
+   "invoice_id": "inv0046",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1213",
+     "got": "2026/1213",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-11-26",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-12-26",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Wells-Byrne LLC",
+     "got": "159KathleenForest,NorthTracychester,1E",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Harris PLC",
+     "got": "InvoiceNo:2026/1213",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "15137.06",
+     "got": "15137.06",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "15137.06",
+     "got": "15137.06",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    4,
+    4,
+    4
+   ],
+   "rules": [
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_light/inv0047.tiff",
+   "kind": "scan_light",
+   "invoice_id": "inv0047",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1214",
+     "got": "2026/1214",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-10-10",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-11-09",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Wells-Byrne LLC",
+     "got": "159KathleenForest,NorthTracychester,1YE",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Williamson, Ward and Brown",
+     "got": "InvoiceNo:2026/1214",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "1724.11",
+     "got": "1724.11",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "1724.11",
+     "got": "1724.11",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    2,
+    2,
+    2
+   ],
+   "rules": [
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "scan_light/inv0048.pdf",
+   "kind": "scan_light",
+   "invoice_id": "inv0048",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1216",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-02-25",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-04-26",
+     "got": "2026-04-26",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Kay, Gibson and Ellis Ltd",
+     "got": "86HallMotorway,Cliffordbury,19UP",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Sims-Brown",
+     "got": "No.2026/1216",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "8358.22",
+     "got": "8358.22",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "8358.22",
+     "got": "8358.22",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    5,
+    5,
+    5
+   ],
+   "rules": [
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0057",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01266",
+     "got": "INV-01266",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-07-02",
+     "got": "2026-07-02",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-08-01",
+     "got": "2026-08-01",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Yates PLC Ltd",
+     "got": "Yates PLC Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Johnson LLC",
+     "got": "Invoice # INV-01266",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "EUR",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "16552.77",
+     "got": "77.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "3310.55",
+     "got": "55.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "19863.32",
+     "got": "32.00",
+     "ok": false,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    5,
+    5,
+    7
+   ],
+   "rules": [
+    "lines_vs_subtotal",
+    "total_math"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0058",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01272",
+     "got": "INV-01272",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-11-01",
+     "got": "2026-11-01",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-12-31",
+     "got": "2026-12-31",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Payne, Cameron and Flynn Inc",
+     "got": "Flat 95E, Connor Vista, Turnermouth, LS41 1PL",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Humphries-Short",
+     "got": "Invoice Number: INV-01272",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "7902.91",
+     "got": "7902.91",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "1580.58",
+     "got": "1580.58",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "9483.49",
+     "got": "9483.49",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    8,
+    8,
+    8
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0059",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1273",
+     "got": "SI-2026-1273",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-09-02",
+     "got": "2026-09-02",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-09-16",
+     "got": "2026-09-16",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Curtis Group Ltd",
+     "got": "497 Edwards Skyway, Danielmouth, DA9 7BH",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Taylor-Davies",
+     "got": "Invoice No. SI-2026-1273",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "5087.66",
+     "got": "5087.66",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "1017.53",
+     "got": "1017.53",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "6105.19",
+     "got": "6105.19",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    7,
+    7,
+    7
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0060",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01282",
+     "got": "INV-01282",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-01-08",
+     "got": "2026-01-08",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-02-07",
+     "got": "2026-02-07",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Yates PLC Ltd",
+     "got": "Yates PLC Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Anderson-Marshall",
+     "got": "Invoice # INV-01282",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "EUR",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "57414.00",
+     "got": "0.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "11482.80",
+     "got": "80.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "68896.80",
+     "got": "80.00",
+     "ok": false,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    16,
+    16,
+    23
+   ],
+   "rules": [
+    "lines_vs_subtotal"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0061",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1283",
+     "got": "SI-2026-1283",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-07-08",
+     "got": "2026-07-08",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-08-22",
+     "got": "2026-08-22",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Curtis Group Ltd",
+     "got": "497 Edwards Skyway, Danielmouth, DA9 7BH",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Nicholls and Sons",
+     "got": "Invoice No. SI-2026-1283",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "11816.93",
+     "got": "11816.93",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "2363.39",
+     "got": "2363.39",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "14180.32",
+     "got": "14180.32",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    8,
+    8,
+    8
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0062",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01291",
+     "got": "INV-01291",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-04-05",
+     "got": "2026-04-05",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-06-04",
+     "got": "2026-06-04",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Yates PLC Ltd",
+     "got": "Yates PLC Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Williams-Smith",
+     "got": "Invoice # INV-01291",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "EUR",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "2156.12",
+     "got": "12.00",
+     "ok": false,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "431.22",
+     "got": "431.22",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "2587.34",
+     "got": "34.00",
+     "ok": false,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    5,
+    5,
+    6
+   ],
+   "rules": [
+    "lines_vs_subtotal",
+    "total_math"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0063",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1293",
+     "got": "SI-2026-1293",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-08-05",
+     "got": "2026-08-05",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-08-19",
+     "got": "2026-08-19",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Hayes Ltd PLC",
+     "got": "Hayes Ltd PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Page-Kaur",
+     "got": "Invoice # SI-2026-1293",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "2976.54",
+     "got": "2976.54",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "148.83",
+     "got": "148.83",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "3125.37",
+     "got": "3125.37",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    6,
+    6,
+    6
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0064",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1296",
+     "got": "2026/1296",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-08-26",
+     "got": "2026-08-26",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-10-25",
+     "got": "2026-10-25",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Clarke-Smith Ltd",
+     "got": "Flat 2, Alexander Harbors, Port Sharon, M6F 3FD",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Hancock LLC",
+     "got": "Invoice No: 2026/1296",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "1058.16",
+     "got": "1058.16",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "211.63",
+     "got": "211.63",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "1269.79",
+     "got": "1269.79",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    5,
+    5,
+    5
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0065",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1301",
+     "got": "SI-2026-1301",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-02-22",
+     "got": "2026-02-22",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-03-24",
+     "got": "2026-03-24",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "27 Thomas Skyway, Port Nicoleshire, HR5 9TD",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Evans Inc",
+     "got": "Invoice Number: SI-2026-1301",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "49451.37",
+     "got": "49451.37",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "2472.57",
+     "got": "2472.57",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "51923.94",
+     "got": "51923.94",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    25,
+    25,
+    25
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0066",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1307",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-09-25",
+     "got": null,
+     "ok": false,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-11-09",
+     "got": "2026-11-09",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Ross, Roberts and Page Inc",
+     "got": "Studio 1, Ronald Crossroad, East Mariemouth, CT9W 5FX",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Palmer-Jones",
+     "got": "No. SI-2026-1307",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "13736.59",
+     "got": "13736.59",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "1373.66",
+     "got": "1373.66",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "15110.25",
+     "got": "15110.25",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    7,
+    7,
+    7
+   ],
+   "rules": [
+    "required_missing"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0067",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1312",
+     "got": "SI-2026-1312",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-07-25",
+     "got": "2026-07-25",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-08-24",
+     "got": "2026-08-24",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "27 Thomas Skyway, Port Nicoleshire, HR5 9TD",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Lynch, Smith and Russell",
+     "got": "Invoice Number: SI-2026-1312",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "23413.85",
+     "got": "23413.85",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "1170.69",
+     "got": "1170.69",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "24584.54",
+     "got": "24584.54",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    7,
+    7,
+    7
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "batch/batch_12_invoices.pdf",
+   "kind": "batch_pdf",
+   "invoice_id": "inv0068",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1317",
+     "got": "SI-2026-1317",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-07-12",
+     "got": "2026-07-12",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": "2026-08-26",
+     "got": "2026-08-26",
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "27 Thomas Skyway, Port Nicoleshire, HR5 9TD",
+     "ok": false,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Pritchard Inc",
+     "got": "Invoice Number: SI-2026-1317",
+     "ok": false,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": "1410.98",
+     "got": "1410.98",
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "70.55",
+     "got": "70.55",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "1481.53",
+     "got": "1481.53",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    7,
+    7,
+    7
+   ],
+   "rules": [],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0001_xlsx",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1003",
+     "got": "SI-2026-1003",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-05-05",
+     "got": "2026-05-05",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "Patterson, Jenkins and Ford Limited",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Adams-Sharp",
+     "got": "Adams-Sharp",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "420.64",
+     "got": "420.64",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "8833.53",
+     "got": "8833.53",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    5,
+    5,
+    5
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0002_xlsx",
+   "matched": true,
+   "planted": [
+    "cross_mismatch"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1005",
+     "got": "2026/1005",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-10-13",
+     "got": "2026-10-13",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Woods-Osborne PLC",
+     "got": "Woods-Osborne PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Burton, Bell and Knight",
+     "got": "Burton, Bell and Knight",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "6857.88",
+     "got": "6857.88",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    6,
+    6,
+    6
+   ],
+   "rules": [
+    "lines_vs_total"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0003_xlsx",
+   "matched": true,
+   "planted": [
+    "wrong_total"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1011",
+     "got": "2026/1011",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-01-12",
+     "got": "2026-01-12",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Woods-Osborne PLC",
+     "got": "Woods-Osborne PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Hayes, Dennis and Wong",
+     "got": "Hayes, Dennis and Wong",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "7317.16",
+     "got": "7317.16",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    6,
+    6,
+    6
+   ],
+   "rules": [
+    "lines_vs_total"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0004_xlsx",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01018",
+     "got": "INV-01018",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-07-03",
+     "got": "2026-07-03",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Quinn and Sons PLC",
+     "got": "Quinn and Sons PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Jenkins and Sons",
+     "got": "Jenkins and Sons",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "8456.15",
+     "got": "8456.15",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "50736.89",
+     "got": "50736.89",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    4,
+    4,
+    4
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0005_xlsx",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01024",
+     "got": "INV-01024",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-11-09",
+     "got": "2026-11-09",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Payne, Cameron and Flynn Inc",
+     "got": "Payne, Cameron and Flynn Inc",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Dale PLC",
+     "got": "Dale PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "225.19",
+     "got": "225.19",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "1351.13",
+     "got": "1351.13",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    3,
+    3,
+    3
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0006_xlsx",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1026",
+     "got": "SI-2026-1026",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-09-04",
+     "got": "2026-09-04",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Hayes Ltd PLC",
+     "got": "Hayes Ltd PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "O'Neill, Long and Richardson",
+     "got": "O'Neill, Long and Richardson",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "19.27",
+     "got": "19.27",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "404.63",
+     "got": "404.63",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    1,
+    1,
+    1
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0007_xlsx",
+   "matched": true,
+   "planted": [
+    "cross_mismatch"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1028",
+     "got": "2026/1028",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-06-24",
+     "got": "2026-06-24",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Kay, Gibson and Ellis Ltd",
+     "got": "Kay, Gibson and Ellis Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Duffy, Leonard and Whitehouse",
+     "got": "Duffy, Leonard and Whitehouse",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "0.00",
+     "got": "0.00",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "158801.27",
+     "got": "158801.27",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    39,
+    39,
+    39
+   ],
+   "rules": [
+    "lines_vs_total"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0008_xlsx",
+   "matched": true,
+   "planted": [
+    "line_math"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1032",
+     "got": "SI-2026-1032",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-01-15",
+     "got": "2026-01-15",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "Patterson, Jenkins and Ford Limited",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "George, Bates and Thomas",
+     "got": "George, Bates and Thomas",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "90.16",
+     "got": "90.16",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "1893.28",
+     "got": "1893.28",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    4,
+    4,
+    4
+   ],
+   "rules": [
+    "line_math"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0009_xlsx",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1041",
+     "got": "SI-2026-1041",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-08-04",
+     "got": "2026-08-04",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Clarke, Brown and Coates Limited",
+     "got": "Clarke, Brown and Coates Limited",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Buckley PLC",
+     "got": "Buckley PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "EUR",
+     "got": "EUR",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "26.48",
+     "got": "26.48",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "291.26",
+     "got": "291.26",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    3,
+    3,
+    3
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0010_xlsx",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1043",
+     "got": "2026/1043",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-10-12",
+     "got": "2026-10-12",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Norton-Wade",
+     "got": "Norton-Wade",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Carter Inc",
+     "got": "Carter Inc",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "1818.04",
+     "got": "1818.04",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "10908.24",
+     "got": "10908.24",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    6,
+    6,
+    6
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0011_xlsx",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01048",
+     "got": "INV-01048",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-08-20",
+     "got": "2026-08-20",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Quinn and Sons PLC",
+     "got": "Quinn and Sons PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Rose-Simpson",
+     "got": "Rose-Simpson",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "3215.07",
+     "got": "3215.07",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "19290.43",
+     "got": "19290.43",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    4,
+    4,
+    4
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0012_xlsx",
+   "matched": true,
+   "planted": [
+    "cross_mismatch"
+   ],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01052",
+     "got": "INV-01052",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-06-05",
+     "got": "2026-06-05",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Yates PLC Ltd",
+     "got": "Yates PLC Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Lewis, Marshall and Price",
+     "got": "Lewis, Marshall and Price",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "EUR",
+     "got": "EUR",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "556.26",
+     "got": "556.26",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "3362.56",
+     "got": "3362.56",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    3,
+    3,
+    3
+   ],
+   "rules": [
+    "cross_source_mismatch",
+    "lines_vs_total"
+   ],
+   "review_status": "needs_review"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0014_xlsx",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1057",
+     "got": "SI-2026-1057",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-04-03",
+     "got": "2026-04-03",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Curtis Group Ltd",
+     "got": "Curtis Group Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Hawkins, Hewitt and Smith",
+     "got": "Hawkins, Hewitt and Smith",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "219.92",
+     "got": "219.92",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "1319.52",
+     "got": "1319.52",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    3,
+    3,
+    3
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0015_xlsx",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1059",
+     "got": "2026/1059",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-05-23",
+     "got": "2026-05-23",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Clarke-Smith Ltd",
+     "got": "Clarke-Smith Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Lawrence, Howell and Williams",
+     "got": "Lawrence, Howell and Williams",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "10.56",
+     "got": "10.56",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "63.34",
+     "got": "63.34",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    3,
+    3,
+    3
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ap_export.xlsx",
+   "kind": "xlsx",
+   "invoice_id": "inv0016_xlsx",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1061",
+     "got": "SI-2026-1061",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-05-16",
+     "got": "2026-05-16",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "Patterson, Jenkins and Ford Limited",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Blake-Williams",
+     "got": "Blake-Williams",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "74.14",
+     "got": "74.14",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "1556.84",
+     "got": "1556.84",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    8,
+    8,
+    8
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ledger.csv",
+   "kind": "csv",
+   "invoice_id": "inv0069",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1318",
+     "got": "2026/1318",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-01-06",
+     "got": "2026-01-06",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Clarke-Smith Ltd",
+     "got": "Clarke-Smith Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Matthews Inc",
+     "got": "Matthews Inc",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "36.72",
+     "got": "36.72",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "220.31",
+     "got": "220.31",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    2,
+    2,
+    2
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ledger.csv",
+   "kind": "csv",
+   "invoice_id": "inv0070",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "2026/1324",
+     "got": "2026/1324",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-03-20",
+     "got": "2026-03-20",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Matthews-Webb Ltd",
+     "got": "Matthews-Webb Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Brown-Rogers",
+     "got": "Brown-Rogers",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "EUR",
+     "got": "EUR",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "3664.17",
+     "got": "3664.17",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "28091.99",
+     "got": "28091.99",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    7,
+    7,
+    7
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ledger.csv",
+   "kind": "csv",
+   "invoice_id": "inv0071",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1327",
+     "got": "SI-2026-1327",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-08-31",
+     "got": "2026-08-31",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Patterson, Jenkins and Ford Limited",
+     "got": "Patterson, Jenkins and Ford Limited",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Short PLC",
+     "got": "Short PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "BDT",
+     "got": "BDT",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "688.25",
+     "got": "688.25",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "14453.33",
+     "got": "14453.33",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    1,
+    1,
+    1
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ledger.csv",
+   "kind": "csv",
+   "invoice_id": "inv0072",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-01335",
+     "got": "INV-01335",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-05-07",
+     "got": "2026-05-07",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Quinn and Sons PLC",
+     "got": "Quinn and Sons PLC",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "Moss Ltd",
+     "got": "Moss Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "GBP",
+     "got": "GBP",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "561.02",
+     "got": "561.02",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "3366.10",
+     "got": "3366.10",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    3,
+    3,
+    3
+   ],
+   "rules": [],
+   "review_status": "ok"
+  },
+  {
+   "file": "spreadsheets/ledger.csv",
+   "kind": "csv",
+   "invoice_id": "inv0073",
+   "matched": true,
+   "planted": [],
+   "fields": {
+    "invoice_number": {
+     "truth": "SI-2026-1343",
+     "got": "SI-2026-1343",
+     "ok": true,
+     "hallucinated": false
+    },
+    "invoice_date": {
+     "truth": "2026-07-11",
+     "got": "2026-07-11",
+     "ok": true,
+     "hallucinated": false
+    },
+    "due_date": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "supplier_name": {
+     "truth": "Curtis Group Ltd",
+     "got": "Curtis Group Ltd",
+     "ok": true,
+     "hallucinated": false
+    },
+    "buyer_name": {
+     "truth": "McCarthy, Rose and Robinson",
+     "got": "McCarthy, Rose and Robinson",
+     "ok": true,
+     "hallucinated": false
+    },
+    "currency": {
+     "truth": "USD",
+     "got": "USD",
+     "ok": true,
+     "hallucinated": false
+    },
+    "subtotal": {
+     "truth": null,
+     "got": null,
+     "ok": true,
+     "hallucinated": false
+    },
+    "tax": {
+     "truth": "8063.72",
+     "got": "8063.72",
+     "ok": true,
+     "hallucinated": false
+    },
+    "total": {
+     "truth": "48382.33",
+     "got": "48382.33",
+     "ok": true,
+     "hallucinated": false
+    }
+   },
+   "lines": [
+    7,
+    7,
+    7
+   ],
+   "rules": [],
+   "review_status": "ok"
+  }
+ ],
+ "handling": [
+  {
+   "file": "broken/blank_page.pdf",
+   "expected": "EMPTY",
+   "got": "EMPTY",
+   "ok": true
+  },
+  {
+   "file": "broken/empty.csv",
+   "expected": "EMPTY",
+   "got": "EMPTY",
+   "ok": true
+  },
+  {
+   "file": "broken/encrypted.pdf",
+   "expected": "ENCRYPTED",
+   "got": "ENCRYPTED",
+   "ok": true
+  },
+  {
+   "file": "broken/garbage.xlsx",
+   "expected": "CORRUPT",
+   "got": "CORRUPT",
+   "ok": true
+  },
+  {
+   "file": "broken/not_really.pdf",
+   "expected": "UNSUPPORTED",
+   "got": "UNSUPPORTED",
+   "ok": true
+  },
+  {
+   "file": "broken/truncated.pdf",
+   "expected": "CORRUPT",
+   "got": "CORRUPT",
+   "ok": true
+  }
+ ],
+ "by_kind": {
+  "text_pdf": {
+   "files": 14,
+   "ok": 14
+  },
+  "scan_heavy": {
+   "files": 8,
+   "ok": 8
+  },
+  "scan_light": {
+   "files": 8,
+   "ok": 8
+  },
+  "batch_pdf": {
+   "files": 1,
+   "ok": 1
+  },
+  "xlsx": {
+   "files": 1,
+   "ok": 1
+  },
+  "csv": {
+   "files": 1,
+   "ok": 1
+  },
+  "broken": {
+   "files": 6,
+   "ok": 6
+  }
+ },
+ "segmentation": {
+  "tp": 12,
+  "fp": 0,
+  "fn": 0,
+  "exact": 12,
+  "truth": 12
+ },
+ "latency_per_page_s": {
+  "text_layer": {
+   "n": 29,
+   "p50": 0.002,
+   "p95": 0.004599999999999998,
+   "mean": 0.002103448275862069
+  },
+  "ocr": {
+   "n": 16,
+   "p50": 3.3994999999999997,
+   "p95": 4.142,
+   "mean": 3.4590625
+  },
+  "spreadsheet": {
+   "n": 2,
+   "p50": 0.20350000000000001,
+   "p95": 0.38305,
+   "mean": 0.20350000000000001
+  }
+ },
+ "extract_s_per_invoice": {
+  "p50": 0.001,
+  "p95": 0.0027999999999999974
+ },
+ "tokens": {
+  "input": 0,
+  "output": 0,
+  "calls": 43
+ },
+ "big": null,
+ "jobs": {
+  "total": 69,
+  "retried": 0,
+  "dead": 0,
+  "failed": 3
+ }
+}

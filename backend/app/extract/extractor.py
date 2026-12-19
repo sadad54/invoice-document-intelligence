@@ -1,5 +1,6 @@
 """Turn the pages of one invoice into a grounded, normalised draft record."""
 
+import re
 from dataclasses import dataclass, field
 from decimal import Decimal
 
@@ -109,6 +110,21 @@ def extract_invoice(pages: list[PageText], llm: LlmClient) -> InvoiceDraft:
     return ground_extraction(parsed, pages, meta={"provider": llm.provider})
 
 
+_TRAILING_NUM = re.compile(r"\s+[-(]?[$€£₹৳]?\d[\d.,]*\)?\s*$")
+
+
+def clean_description(desc: str | None, vals: dict) -> str | None:
+    """Models sometimes copy a whole table row into the description ("Freight charge  50  87.00  4,350.00").
+    Strip trailing number columns, but only when they repeat the quantity / unit price / amount already extracted."""
+    if not desc:
+        return desc
+    known = {parse_amount(vals.get(k)) for k in ("quantity", "unit_price", "amount")} - {None}
+    out = desc
+    while (m := _TRAILING_NUM.search(out)) and parse_amount(m.group().strip()) in known:
+        out = out[: m.start()]
+    return out.strip() or desc
+
+
 def ground_extraction(parsed: InvoiceExtraction, pages: list[PageText], meta: dict) -> InvoiceDraft:
     """Apply grounding to every field and line item; scale confidence by OCR quality."""
     norm_pages = {p.page_no: norm_text(p.text) for p in pages}
@@ -143,7 +159,7 @@ def ground_extraction(parsed: InvoiceExtraction, pages: list[PageText], meta: di
         if not any(vals.values()):
             continue
         items.append(LineDraft(
-            description=vals["description"],
+            description=clean_description(vals["description"], vals),
             quantity=parse_amount(vals["quantity"]),
             unit_price=parse_amount(vals["unit_price"]),
             amount=parse_amount(vals["amount"]),

@@ -159,3 +159,13 @@ def test_sheet_groups_rows_into_invoices():
 
 def test_sheet_without_header_returns_none():
     assert extract_sheet(1, "S", {"header": [], "rows": [["a"]], "row_numbers": [1]}, None) is None
+
+
+def test_line_description_strips_copied_number_columns():
+    from app.extract.extractor import clean_description
+
+    vals = {"quantity": "50", "unit_price": "87.00", "amount": "4,350.00"}
+    assert clean_description("Freight charge  50  87.00  4,350.00", vals) == "Freight charge"
+    # numbers that are part of the product name are kept
+    assert clean_description("LED panel 600x600", {"amount": "371.52"}) == "LED panel 600x600"
+    assert clean_description("Steel bolts M8 100", {"quantity": "2", "amount": "5.00"}) == "Steel bolts M8 100"

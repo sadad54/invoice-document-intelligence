@@ -63,13 +63,13 @@ def extract_rules(text: str) -> dict:
                 nums = re.findall(NUM, line.split(":", 1)[-1])
                 if nums:
                     out[field] = _hit(nums[-1], line, page)
-        if mm := LINE_ITEM.match(line):
-            if not re.search(r"total|tax|vat|qty|quantity", mm.group("desc"), re.IGNORECASE):
-                items.append({
-                    "description": mm.group("desc").strip(), "quantity": mm.group("qty"),
-                    "unit_price": mm.group("price").strip(), "amount": mm.group("amount").strip(),
-                    "evidence": line.strip(), "page": page, "confidence": 0.7,
-                })
+        if (mm := LINE_ITEM.match(line)) and not re.search(r"total|tax|vat|qty|quantity", mm.group("desc"),
+                                                              re.IGNORECASE):
+            items.append({
+                "description": mm.group("desc").strip(), "quantity": mm.group("qty"),
+                "unit_price": mm.group("price").strip(), "amount": mm.group("amount").strip(),
+                "evidence": line.strip(), "page": page, "confidence": 0.7,
+            })
     if first_line:
         out["supplier_name"] = _hit(first_line[0], first_line[0], first_line[1], 0.5)
     if out["currency"]["value"] is None:

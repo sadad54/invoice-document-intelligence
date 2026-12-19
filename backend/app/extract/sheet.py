@@ -109,7 +109,7 @@ def extract_sheet(page_no: int, sheet_name: str, meta: dict, llm: LlmClient | No
         groups.setdefault(key, []).append((rn, row))
 
     drafts = []
-    for _, grp in groups.items():
+    for grp in groups.values():
         fields = {}
         for name in HEADER_FIELDS:
             val, rn_hit = None, None

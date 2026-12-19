@@ -29,6 +29,7 @@ PASSED tests/test_api.py::test_workbook_with_two_sheets
 PASSED tests/test_extraction.py::test_column_mapping_rules
 PASSED tests/test_extraction.py::test_ground_value_accepts_ocr_spacing_differences
 PASSED tests/test_extraction.py::test_invented_value_is_nulled
+PASSED tests/test_extraction.py::test_line_description_strips_copied_number_columns
 PASSED tests/test_extraction.py::test_mock_extractor_end_to_end
 PASSED tests/test_extraction.py::test_normalised_keys
 PASSED tests/test_extraction.py::test_ocr_confidence_scales_field_confidence
@@ -73,4 +74,4 @@ PASSED tests/test_validation.py::test_tolerance_of_one_cent
 PASSED tests/test_validation.py::test_total_math
 PASSED tests/test_validation.py::test_unparseable_date_amount_currency
 
-72 passed (backend/tests: parsers, OCR, spreadsheets, extraction + grounding, validation, API, failure scenarios)
+73 passed, 0 failed (backend/tests: parsers, OCR, spreadsheets, extraction + grounding, validation, API, failure scenarios)

@@ -8,7 +8,7 @@ Ingests invoices as **PDFs (text or scanned), PNG/JPEG, multi-page TIFF, XLSX/XL
 | Setup | [Running it](#running-it) |
 | API docs | `http://localhost:8000/docs` (OpenAPI, generated) and [API](#api) |
 | Architecture & trade-offs | [Architecture](#architecture), [Design decisions](#design-decisions-and-trade-offs) |
-| Tests | `backend/tests/` (72 tests, real Postgres, no network; results in [`docs/test-results.txt`](docs/test-results.txt)), `frontend/tests/` (Playwright) |
+| Tests | `backend/tests/` (73 tests, real Postgres, no network; results in [`docs/test-results.txt`](docs/test-results.txt)), `frontend/tests/` (Playwright) |
 | Evaluation with measured metrics | [`EVAL_REPORT.md`](EVAL_REPORT.md), reproducible via `eval/` |
 | Recorded walkthrough | [`docs/demo/walkthrough.mp4`](docs/demo/walkthrough.mp4): 3.5 min, live Groq extraction, captioned. Recorded by `frontend/demo/record-demo.js` driving the real UI |
 | Prompts & AI-use disclosure | [`PROMPTS.md`](PROMPTS.md) |

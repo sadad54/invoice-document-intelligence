@@ -57,6 +57,15 @@ def report(runs: dict) -> str:
            "(synthetic invoices with exact ground truth and planted errors; see README).", ""]
     out += ["Runs compared: " + ", ".join(f"**{k}**" for k in runs) +
             " (`mock` is the regex baseline with no LLM, so the gap shows what the LLM adds).", ""]
+    if any(k.endswith("_subset") for k in runs):
+        out += ["**About the `_subset` runs.** Groq's free tier allows 100 requests/day and 8,000 tokens/minute "
+                "for `openai/gpt-oss-120b`, so the LLM run covers a fixed subset: text PDFs inv0001–inv0012 "
+                "(which include the PDF↔Excel pairs with planted mismatches) and their re-sent duplicates, all 16 "
+                "light and heavy scans, the 12-invoice batch PDF, the XLSX and CSV exports, and all broken files "
+                "(39 files). `mock_subset` is the regex baseline on exactly the same files, so those two columns are "
+                "directly comparable. `mock` is the baseline on the full set, including the 1,000-page PDF "
+                "(processing-speed numbers). `uv run python -m eval.run --provider groq` without "
+                "`--max-text-pdfs` runs the full set given enough quota.", ""]
 
     out += ["## 1. Field accuracy", "",
             "A field is correct when its normalised value equals the ground truth (amounts to the cent, dates as ISO, "
@@ -189,6 +198,21 @@ def report(runs: dict) -> str:
         "- **Cross-source recall depends on supplier extraction.** A PDF and a spreadsheet row are only compared "
         "when invoice number *and* supplier agree, so pairs where the supplier was misread are never "
         "compared. The regex baseline gets the supplier wrong most of the time, which is why its recall is low.",
+        *([
+            "- **groq_subset: the 12-invoice batch PDF has no LLM result.** Mid-run, Groq's free tier hit its "
+            "200,000 tokens/day cap (gpt-oss spends many output tokens on reasoning). The extract job retried "
+            "with backoff 4 times, then moved to the `dead` state, which is the designed dead-letter behaviour, and the "
+            "worker carried on with the remaining files. So its segmentation row (0/12) and its multi-invoice and "
+            "line-item numbers (116 of the missed lines) reflect the quota, not extraction quality. The same batch "
+            "segmented into 12 correct invoices with Groq in the recorded walkthrough "
+            "(`docs/demo/walkthrough.mp4`). It can be re-run with `POST /jobs/{id}/retry` once the quota resets.",
+            "- **groq_subset line-item misses on text PDFs come from two invoices.** inv0007 has 39 lines and the "
+            "model returned 18 (it stopped early, well under its token limit). The fix is per-page line-item "
+            "extraction for long tables. Until then the `lines_vs_subtotal` rule catches the gap and sends the "
+            "record to review. inv0002: the model copied whole table rows into the description. Since this run, a "
+            "deterministic cleanup strips trailing number columns that repeat the extracted quantity/price/amount "
+            "(unit-tested; not re-measured here because the daily quota was used up).",
+        ] if any(k.startswith("groq") for k in runs) else []),
         "- **The regex baseline is deliberately naive** (no layout model, US/EU number ambiguity resolved by "
         "heuristics). It exists so the LLM's contribution is measured rather than assumed.",
         "- **Limits of this evaluation:** synthetic invoices from a handful of templates; noise is simulated, not "
