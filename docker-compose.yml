@@ -1,0 +1,80 @@
+# One command: cp .env.example .env  (add GROQ_API_KEY)  &&  docker compose up --build
+# UI http://localhost:3000 · API docs http://localhost:8000/docs
+
+x-backend: &backend
+  build: ./backend
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://docintel:docintel@postgres:5432/docintel
+    REDIS_URL: redis://redis:6379/0
+    QUEUE_BACKEND: celery
+  volumes:
+    - files:/data
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+  restart: unless-stopped
+
+services:
+  api:
+    <<: *backend
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  # Separate queues: OCR is CPU-bound (one process per core, few slots), LLM calls are I/O-bound (many threads).
+  worker-ocr:
+    <<: *backend
+    command: celery -A app.workers.celery_app worker -Q ocr -c 2 --loglevel=INFO -n ocr@%h
+    depends_on:
+      api: { condition: service_healthy }
+
+  worker-llm:
+    <<: *backend
+    command: celery -A app.workers.celery_app worker -Q llm -P threads -c 8 --loglevel=INFO -n llm@%h
+    depends_on:
+      api: { condition: service_healthy }
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: docintel
+      POSTGRES_PASSWORD: docintel
+      POSTGRES_DB: docintel
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docintel"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+        NEXT_PUBLIC_API_KEY: ${NEXT_PUBLIC_API_KEY:-}
+    ports: ["3000:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  pg:
+  redis:
+  files:
