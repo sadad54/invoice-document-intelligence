@@ -138,9 +138,13 @@ async function clickField(page, field, wait = 2200) {
   await sleep(1500);
   await page.getByTestId("save").click();
   await sleep(4000);
-  await caption(page, "Error cleared after re-validation → approve", "");
+  await clickField(page, "total", 300);
+  await caption(page, "Re-validated: subtotal + tax = total now, but a new flag appears",
+    "The AP Excel export still lists this invoice at the old total → PDF ↔ Excel mismatch is flagged on both records");
+  await sleep(6500);
+  await caption(page, "Reviewer checks the source and approves", "Approval is explicit and audited; editing an approved record sends it back to review");
   await page.getByTestId("approve").click();
-  await sleep(3000);
+  await sleep(3500);
   await page.getByRole("button", { name: /audit trail/ }).click();
   await page.getByRole("button", { name: /audit trail/ }).scrollIntoViewIfNeeded();
   await caption(page, "Audit trail: every correction logged with old value, new value, user and time", "");
@@ -157,9 +161,16 @@ async function clickField(page, field, wait = 2200) {
   await clickField(page, "total", 4500);
 
   // 10. PDF ↔ PDF duplicate / cross-check
-  await openDoc(page, "inv0001_dup.pdf");
+  // The duplicate flag lands on whichever copy finished second, so ask the API which one that is.
+  let dupName = "inv0001_dup.pdf";
+  for (const d of await docs()) {
+    if (!["inv0001.pdf", "inv0001_dup.pdf"].includes(d.filename)) continue;
+    const r = await (await fetch(`${API}/documents/${d.id}/results`, { headers: KEY })).json();
+    if (r.invoices.some((i) => i.validation_errors.some((e) => e.rule === "duplicate_invoice"))) dupName = d.filename;
+  }
+  await openDoc(page, dupName);
   await caption(page, "PDF ↔ PDF: the same invoice sent twice → duplicate flagged",
-    "Copies are compared field by field; this one also matches its Excel row (cross-verified)");
+    "Copies are compared field by field (differences would be flagged on both); this one also matches its Excel row");
   await sleep(6500);
 
   // 11. CSV

@@ -27,6 +27,11 @@ def _setup_env() -> None:
         "API_KEY": "test-key",
         "RETRY_BASE_DELAY_S": "0",
         "GROQ_API_KEY": "",
+        # pin settings a developer .env might change, so tests are hermetic
+        "JOB_MAX_ATTEMPTS": "3",
+        "EXTRACT_WORKERS": "4",
+        "LLM_MAX_RETRIES": "0",
+        "CONFIDENCE_THRESHOLD": "0.6",
     })
 
 

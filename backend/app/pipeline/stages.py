@@ -115,6 +115,7 @@ def extract_stage(document_id) -> dict:
             doc.status, doc.error_code, doc.error_msg = "needs_review", None, "No invoice detected in document"
         else:
             doc.status = "needs_review" if any(i.review_status == "needs_review" for i in saved) else "completed"
+            doc.error_code = doc.error_msg = None  # clear "attempt n failed, retrying" from an earlier attempt
     return {"extract_s": round(extract_s, 3), "invoices": len(drafts), "segments": segments_info[:200],
             "chunks": n_chunks, "llm": llm.usage.as_dict()}
 

@@ -68,6 +68,7 @@ export default function InvoiceEditor({
       }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["results", inv.document_id] });
+      qc.invalidateQueries({ queryKey: ["status", inv.document_id] });
       qc.invalidateQueries({ queryKey: ["review"] });
       qc.invalidateQueries({ queryKey: ["documents"] });
     },

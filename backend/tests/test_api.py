@@ -183,6 +183,7 @@ def test_cross_verification_pdf_vs_excel(client):
     pdf_inv = results(client, pdf_doc)["invoices"][0]
     assert "cross_source_mismatch" in rules_of(pdf_inv)  # mirrored onto the PDF record
     assert pdf_inv["review_status"] == "needs_review"
+    assert client.get(f"/documents/{pdf_doc}/status").json()["document"]["status"] == "needs_review"
 
 
 def test_cross_verification_agreement_is_recorded(client):

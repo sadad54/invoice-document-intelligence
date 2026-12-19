@@ -91,3 +91,6 @@ def _flag_other(session: Session, other: Invoice, inv: Invoice, mismatches: list
         ))
     if other.review_status != "approved":
         other.review_status = "needs_review"
+        other_doc = session.get(Document, other.document_id)
+        if other_doc.status == "completed":
+            other_doc.status = "needs_review"  # the earlier file now has something to review too
