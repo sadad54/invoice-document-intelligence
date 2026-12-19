@@ -17,7 +17,7 @@ os.chdir(ROOT)
 def main() -> None:
     from scripts.localdb import start
 
-    url = start(ROOT / "data" / "pg")
+    url = start(ROOT / "data" / "pg-dev")
     os.environ["DATABASE_URL"] = url
     os.environ.setdefault("QUEUE_BACKEND", "thread")
     os.environ.setdefault("STORAGE_DIR", str(ROOT / "data" / "files"))

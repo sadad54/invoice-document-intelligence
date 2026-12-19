@@ -14,7 +14,6 @@ import json
 import os
 import statistics
 import sys
-import tempfile
 import time
 from collections import defaultdict
 from decimal import Decimal
@@ -49,11 +48,13 @@ def quiet_logs() -> None:
 def setup_env(provider: str, db_name: str) -> None:
     from scripts.localdb import start
 
-    pg_dir = Path(tempfile.gettempdir()) / "docintel-eval-pg"
+    data = ROOT / "data"
+    data.mkdir(exist_ok=True)
+    pg_dir = data / "pg-eval"
     url = start(pg_dir, db_name)
     os.environ.update({
         "DATABASE_URL": url, "QUEUE_BACKEND": "sync", "LLM_PROVIDER": provider,
-        "STORAGE_DIR": str(Path(tempfile.mkdtemp(prefix="docintel-eval-files-"))), "API_KEY": "",
+        "STORAGE_DIR": str(data / f"eval-files-{provider}"), "API_KEY": "",
     })
 
 

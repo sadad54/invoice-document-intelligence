@@ -7,8 +7,11 @@ from pathlib import Path
 
 import pytest
 
-_tmp = Path(tempfile.mkdtemp(prefix="docintel-test-"))
-_PG_DIR = Path(os.environ.get("TEST_PG_DIR", Path(tempfile.gettempdir()) / "docintel-test-pg"))
+# Keep test data inside the project (backend/data/, gitignored) rather than the system temp drive.
+_DATA = Path(__file__).resolve().parent.parent / "data"
+_DATA.mkdir(exist_ok=True)
+_tmp = Path(tempfile.mkdtemp(prefix="test-files-", dir=_DATA))
+_PG_DIR = Path(os.environ.get("TEST_PG_DIR", _DATA / "pg-test"))
 
 
 def _setup_env() -> None:

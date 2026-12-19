@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     embedding_backend: Literal["fastembed", "hash"] = "fastembed"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_dim: int = 384
+    model_cache_dir: Path = Path("./data/models")  # fastembed downloads here (not the system temp drive)
 
     # Processing
     ocr_dpi: int = 300

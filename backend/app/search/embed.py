@@ -17,7 +17,8 @@ _lock = threading.Lock()
 def _fastembed_model():
     from fastembed import TextEmbedding
 
-    return TextEmbedding(get_settings().embedding_model)
+    s = get_settings()
+    return TextEmbedding(s.embedding_model, cache_dir=str(s.model_cache_dir))
 
 
 def _hash_embed(text: str, dim: int) -> list[float]:

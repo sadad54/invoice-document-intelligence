@@ -142,6 +142,33 @@ def document_file(doc_id: uuid.UUID, db: Session = Depends(get_db)):
                              "X-Content-Type-Options": "nosniff"})
 
 
+@router.get("/documents/{doc_id}/pages/{page_no}/image", tags=["documents"],
+            summary="One PDF page rendered to PNG, with the evidence snippet boxed")
+def document_page_image(doc_id: uuid.UUID, page_no: int, highlight: str | None = Query(None, max_length=500),
+                        width: int = Query(900, ge=200, le=2000), db: Session = Depends(get_db)):
+    doc = _get_doc(db, doc_id)
+    if doc.file_kind != "pdf":
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Only PDFs are rendered page by page")
+    import pymupdf
+
+    with pymupdf.open(stream=files.load(doc.sha256), filetype="pdf") as pdf:
+        if not 1 <= page_no <= pdf.page_count:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Page out of range")
+        page = pdf[page_no - 1]
+        if highlight:
+            # Box the evidence where it sits on the page (text-layer pages; OCR pages show it in the text view).
+            needle = " ".join(highlight.split())
+            rects = page.search_for(needle) or [r for part in needle.split("  ") for r in page.search_for(part)]
+            for r in rects[:20]:
+                annot = page.add_rect_annot(r + (-2, -2, 2, 2))
+                annot.set_colors(stroke=(0.95, 0.6, 0), fill=(1, 0.9, 0.2))
+                annot.set_opacity(0.45)
+                annot.update()
+        zoom = width / page.rect.width
+        png = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), annots=True).tobytes("png")
+    return Response(png, media_type="image/png", headers={"Cache-Control": "private, max-age=300"})
+
+
 @router.get("/invoices/{inv_id}", response_model=S.InvoiceOut, tags=["invoices"])
 def get_invoice(inv_id: uuid.UUID, db: Session = Depends(get_db)):
     inv = db.scalar(_invoice_query().where(Invoice.id == inv_id))
